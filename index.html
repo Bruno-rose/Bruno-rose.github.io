@@ -82,6 +82,12 @@
         top: 100px;
       }
 
+      /* Reading Club sessions, one Notepad file each */
+      [id^="session-"] {
+        left: max(16px, calc(50% - 250px));
+        top: 110px;
+      }
+
       #readingclub {
         left: max(16px, calc(50% - 300px));
         top: 80px;
@@ -99,6 +105,14 @@
 
       #readingclub td:nth-child(3) {
         width: 50%;
+      }
+
+      #readingclub td[data-open] {
+        cursor: pointer;
+      }
+
+      #readingclub td b {
+        color: #000;
       }
 
       #readingclub form {
@@ -611,11 +625,12 @@ EN LA WEB
               </thead>
               <tbody>
                 <!-- One <tr> per session, newest first -->
+                <!-- Cells open the session's Notepad window; the readings cell keeps its own links -->
                 <tr>
-                  <td>1</td>
-                  <td><span lang="en">TBD</span><span lang="es">Por definir</span></td>
-                  <td>
-                    <b><span lang="en">Building AI systems that actually work</span><span lang="es">Construir sistemas con IA que de verdad funcionen</span></b><br />
+                  <td data-open="session-01">1</td>
+                  <td data-open="session-01"><span lang="en">TBD</span><span lang="es">Por definir</span></td>
+                  <td data-open="session-01">
+                    <a href="#session-01"><b><span lang="en">Building AI systems that actually work</span><span lang="es">Construir sistemas con IA que de verdad funcionen</span></b></a><br />
                     <span lang="en">What makes an AI agent genuinely useful in a real workflow, rather than just an impressive demo?</span><span lang="es">¿Qué hace que un agente de IA sea realmente útil en un flujo de trabajo real, y no solo una demo impresionante?</span>
                   </td>
                   <td>
@@ -636,6 +651,95 @@ EN LA WEB
           <div class="status-bar">
             <p class="status-bar-field" id="club-status" role="status"><span lang="en">1 session · Every two weeks</span><span lang="es">1 sesión · Cada dos semanas</span></p>
           </div>
+        </div>
+      </section>
+
+      <!-- A Reading Club session: copy this whole section for the next one -->
+      <section class="window" id="session-01" data-icon="note" hidden>
+        <div class="title-bar">
+          <div class="title-bar-text">session-01.txt - <span lang="en">Notepad</span><span lang="es">Bloc de notas</span></div>
+          <div class="title-bar-controls">
+            <button aria-label="Minimize"></button>
+            <button aria-label="Maximize"></button>
+            <button aria-label="Close"></button>
+          </div>
+        </div>
+        <nav class="menubar">
+          <details class="menu">
+            <summary><span lang="en">File</span><span lang="es">Archivo</span></summary>
+            <ul class="dropdown">
+              <li><button data-open="readingclub"><span lang="en">Reading Club</span><span lang="es">Club de lectura</span></button></li>
+              <li><button data-save><span lang="en">Save</span><span lang="es">Guardar</span></button></li>
+              <li><hr /></li>
+              <li><button data-close><span lang="en">Exit</span><span lang="es">Salir</span></button></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="window-body">
+          <div class="notepad" lang="en" tabindex="0" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="session-01.txt">READING CLUB · SESSION 1
+Building AI systems that actually work
+Date: TBD · 60 to 75 min
+
+THE QUESTION
+What makes an AI agent genuinely useful in a real
+workflow, rather than just an impressive demo?
+
+READ BEFORE
+- What Would A Serious AI Product Look Like?
+  Glyph Lefkowitz
+  <a href="https://blog.glyph.im/2026/09/serious-ai-product.html">blog.glyph.im/2026/09/serious-ai-product.html</a>
+- The Second Wave of the API-first Economy
+  Brandur Leach
+  <a href="https://brandur.org/second-wave-api-first">brandur.org/second-wave-api-first</a>
+
+THINK ABOUT
+- What would make you trust an agent with real work?
+  How would you evaluate it?
+- When is a plain workflow enough, and when do you
+  need an agent?
+- Where should a human stay in the loop?
+- Bring one workflow from your own work that you
+  would try to automate.
+
+PLAN
+10 min  What each of us is doing with AI right now
+15 min  Ideas and criticisms from the readings
+25 min  What works, what fails and why
+10 min  The workflow each of us would automate
+ 5 min  Pick the next topic</div>
+          <div class="notepad" lang="es" tabindex="0" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="session-01.txt">CLUB DE LECTURA · SESIÓN 1
+Construir sistemas con IA que de verdad funcionen
+Fecha: por definir · 60 a 75 min
+
+LA PREGUNTA
+¿Qué hace que un agente de IA sea realmente útil en
+un flujo de trabajo real, y no solo una demo
+impresionante?
+
+LEER ANTES
+- What Would A Serious AI Product Look Like?
+  Glyph Lefkowitz
+  <a href="https://blog.glyph.im/2026/09/serious-ai-product.html">blog.glyph.im/2026/09/serious-ai-product.html</a>
+- The Second Wave of the API-first Economy
+  Brandur Leach
+  <a href="https://brandur.org/second-wave-api-first">brandur.org/second-wave-api-first</a>
+
+PARA PENSAR
+- ¿Qué te haría confiarle trabajo real a un agente?
+  ¿Cómo lo evaluarías?
+- ¿Cuándo basta con un workflow y cuándo hace falta
+  un agente?
+- ¿Dónde debería seguir habiendo una persona en el
+  proceso?
+- Trae un flujo de tu propio trabajo que intentarías
+  automatizar.
+
+PLAN
+10 min  Qué está haciendo cada uno con IA hoy
+15 min  Ideas y críticas de las lecturas
+25 min  Qué funciona, qué falla y por qué
+10 min  El flujo que cada uno automatizaría
+ 5 min  Elegir el próximo tema</div>
         </div>
       </section>
 
