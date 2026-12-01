@@ -33,6 +33,7 @@
     { label: ["cv.txt", "cv.txt"], icon: "note", open: "cv" },
     { label: ["Blog", "Blog"], icon: "web", open: "blog" },
     { label: ["Bookmarks", "Favoritos"], icon: "fav", open: "bookmarks" },
+    { label: ["Reading Club", "Club de lectura"], icon: "club", open: "readingclub" },
     { label: ["Request resume", "Pedir CV"], icon: "disk", open: "resume" },
     { label: ["Paint", "Paint"], icon: "paint", open: "paint" },
     { label: ["MS-DOS Prompt", "Símbolo de MS-DOS"], icon: "dos", open: "cmd" },
@@ -100,6 +101,15 @@
     <symbol id="ico-fav" viewBox="0 0 32 32">
       <path d="M2 8h11l2 3h15v17H2z" fill="#ffd94a" stroke="#000" />
       <path d="M16 13l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#ffb900" stroke="#806000" />
+    </symbol>
+    <symbol id="ico-club" viewBox="0 0 32 32">
+      <path d="M2 2h12v7H9l-3 3V9H2z" fill="#fff" stroke="#000" />
+      <path d="M18 5h12v7h-4v3l-3-3h-5z" fill="#ffd94a" stroke="#000" />
+      <path d="M5 5.5h6M21 8.5h6" stroke="#000" />
+      <circle cx="9" cy="19" r="3.5" fill="#ffd9b0" stroke="#000" />
+      <path d="M2 30c0-8 14-8 14 0z" fill="#000080" stroke="#000" />
+      <circle cx="23" cy="21" r="3.5" fill="#ffd9b0" stroke="#000" />
+      <path d="M16 30c0-7 14-7 14 0z" fill="#c00000" stroke="#000" />
     </symbol>
     <symbol id="ico-paint" viewBox="0 0 32 32">
       <path d="M4 6h24v20H4z" fill="#fff" stroke="#000" />
@@ -182,7 +192,7 @@
         <div class="field-row">
           <label for="run-cmd">${h("Open:", "Abrir:")}</label>
           <input id="run-cmd" name="cmd" list="run-list" autocomplete="off" autocapitalize="off" spellcheck="false" />
-          <datalist id="run-list">${["cv", "contact", "resume", "blog", "bookmarks", "paint", "cmd", "mycomputer", "linkedin", "github", "mail"]
+          <datalist id="run-list">${["cv", "contact", "resume", "blog", "bookmarks", "readingclub", "paint", "cmd", "mycomputer", "linkedin", "github", "mail"]
             .map((c) => `<option value="${c}"></option>`)
             .join("")}</datalist>
         </div>

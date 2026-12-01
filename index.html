@@ -82,6 +82,34 @@
         top: 100px;
       }
 
+      #readingclub {
+        left: max(16px, calc(50% - 300px));
+        top: 80px;
+        width: min(640px, calc(100vw - 32px));
+      }
+
+      /* Topic and readings share the width; # and date stay on one line */
+      #readingclub td {
+        white-space: normal;
+      }
+
+      #readingclub td:nth-child(-n + 2) {
+        white-space: nowrap;
+      }
+
+      #readingclub td:nth-child(3) {
+        width: 50%;
+      }
+
+      #readingclub form {
+        padding: 6px 4px 2px;
+      }
+
+      #readingclub form input {
+        flex: 1;
+        min-width: 0;
+      }
+
       #paint {
         left: max(16px, calc(50% - 450px));
         top: 60px;
@@ -570,6 +598,51 @@ EN LA WEB
         </div>
       </section>
 
+      <section class="window" id="readingclub" hidden>
+        <div class="title-bar">
+          <div class="title-bar-text"><span lang="en">Reading Club</span><span lang="es">Club de lectura</span></div>
+          <div class="title-bar-controls">
+            <button aria-label="Minimize"></button>
+            <button aria-label="Maximize"></button>
+            <button aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="window-body">
+          <div class="sunken-panel files">
+            <table>
+              <thead>
+                <tr><th>#</th><th><span lang="en">Date</span><span lang="es">Fecha</span></th><th><span lang="en">Topic</span><span lang="es">Tema</span></th><th><span lang="en">Readings</span><span lang="es">Lecturas</span></th></tr>
+              </thead>
+              <tbody>
+                <!-- One <tr> per session, newest first -->
+                <tr>
+                  <td>1</td>
+                  <td><span lang="en">TBD</span><span lang="es">Por definir</span></td>
+                  <td>
+                    <b><span lang="en">Building AI systems that actually work</span><span lang="es">Construir sistemas con IA que de verdad funcionen</span></b><br />
+                    <span lang="en">What makes an AI agent genuinely useful in a real workflow, rather than just an impressive demo?</span><span lang="es">¿Qué hace que un agente de IA sea realmente útil en un flujo de trabajo real, y no solo una demo impresionante?</span>
+                  </td>
+                  <td>
+                    <a href="https://blog.glyph.im/2026/09/serious-ai-product.html" target="_blank" rel="noopener">What Would A Serious AI Product Look Like?</a> · Glyph Lefkowitz<br />
+                    <a href="https://brandur.org/second-wave-api-first" target="_blank" rel="noopener">The Second Wave of the API-first Economy</a> · Brandur Leach
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Posts to the Cloudflare Worker in /worker, which emails me the address -->
+          <form class="field-row">
+            <label for="club-email"><span lang="en">Want to join?</span><span lang="es">¿Quieres unirte?</span></label>
+            <input id="club-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden />
+            <button type="submit"><span lang="en">Join</span><span lang="es">Unirme</span></button>
+          </form>
+          <div class="status-bar">
+            <p class="status-bar-field" id="club-status" role="status"><span lang="en">1 session · Every two weeks</span><span lang="es">1 sesión · Cada dos semanas</span></p>
+          </div>
+        </div>
+      </section>
+
       <section class="window" id="paint" hidden>
         <div class="title-bar">
           <div class="title-bar-text">untitled - Paint</div>
@@ -621,7 +694,7 @@ EN LA WEB
       </section>
     </main>
 
-    <script src="win98.js?v=12"></script>
+    <script src="win98.js?v=13"></script>
     <script>
       // Request resume: an email rides along as a query string, so requests
       // show up in Cloudflare's traffic analytics. The download bar is for show.
@@ -656,6 +729,23 @@ EN LA WEB
           encodeURIComponent(mail.subject.value) +
           "&body=" +
           encodeURIComponent(mail.body.value);
+      };
+
+      // Reading Club: the Worker emails me the address; I add people by hand
+      const join = document.querySelector("#readingclub form");
+      join.onsubmit = async (e) => {
+        e.preventDefault();
+        const ok = await fetch("/api/join", { method: "POST", body: new FormData(join) }).then(
+          (r) => r.ok,
+          () => false,
+        );
+        document.getElementById("club-status").textContent = ok
+          ? i18n.t("Request sent. I'll write to you soon.", "Solicitud enviada. Te escribo pronto.")
+          : i18n.t(
+              "Couldn't send. Email contact@brunorodriguez.dev instead.",
+              "No se pudo enviar. Escribe a contact@brunorodriguez.dev.",
+            );
+        if (ok) join.reset();
       };
 
       // File → Save (or Ctrl/Cmd+S): download the text as it is now

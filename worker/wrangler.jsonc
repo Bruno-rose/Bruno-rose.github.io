@@ -1,0 +1,11 @@
+{
+  // Deploy: cd worker && npx wrangler deploy
+  // Secret: npx wrangler secret put JOIN_TO  (the inbox that receives requests)
+  "name": "reading-club-join",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "brunorodriguez.dev/api/join", "zone_name": "brunorodriguez.dev" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }]
+}
