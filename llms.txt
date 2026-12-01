@@ -1,0 +1,28 @@
+# Bruno Rodríguez
+
+> Data infrastructure engineer in San Francisco. Second founding engineer at Breezy (property data for real estate, backed by Ribbit Capital). Previously at Fintual (YC S18, Sequoia). From Vallenar, Atacama, Chile.
+
+Contact: contact@brunorodriguez.dev · [GitHub](https://github.com/bruno-rose) · [LinkedIn](https://www.linkedin.com/in/bruno-rodriguez-sepulveda)
+
+## Work
+
+- **Breezy, Founding Engineer (2025–present).** Owned zoning extraction for 11,569 US cities on AWS (Step Functions, Lambda, Fargate, SQS, Aurora, DynamoDB, Bedrock), defined in OpenTofu. Moved parcel-to-zoning assignment onto ClickHouse with an H3 candidate index and exact point-in-polygon, cutting it from 33–41 minutes to about 11. Built nationwide place search on OpenSearch with shadow-index publishing and rollback, serving at 9 ms p95.
+- **Fintual, Software Engineer (2024–2025).** Rebuilt onboarding and ran an A/B test that raised conversion 6 percentage points on a 150K-user product. Built a tax-verification pipeline that cut manual processing 80%.
+- **Millennium Institute for Foundational Research on Data, ML infrastructure and privacy research (2022–2024).** Built a Spark/MLlib pipeline over about 1B records. Designed parallel, privacy-preserving clustering that improved precision 21% over the baseline.
+- **Isatec R&D, Software Engineer and Team Lead (2022–2023).** Led eight engineers on a production exam pipeline; cut mobile-to-server sync from 10 minutes to 1 minute per patient.
+
+## Skills
+
+TypeScript, Python. AWS, OpenTofu, GitHub Actions. ClickHouse, OpenSearch, PostgreSQL, H3, Spark/MLlib, LLM batch extraction. English, French, Spanish.
+
+## Education
+
+- Universidad de Chile: BS + MEng in Computer Science, GPA 3.94/4.0, rank 10 of 116, summa cum laude.
+- CentraleSupélec (Paris-Saclay): Diplôme d'ingénieur, dual degree.
+- Chilean national olympiads: two golds in math teams, silver and bronze in math, silver in physics.
+
+## Writing
+
+- [How I placed 3rd at VibeCon SF with Kazza](https://brunorodriguez.dev/blog/hackathon-3rd-place.html)
+- [How to find a job in the United States from Latin America](https://brunorodriguez.dev/blog/trabajo-eeuu-latam.html)
+- [Blog index](https://brunorodriguez.dev/blog/) · [RSS](https://brunorodriguez.dev/blog/feed.xml)

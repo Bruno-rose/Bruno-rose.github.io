@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bruno Rodríguez · Founding Engineer</title>
+    <title>Bruno Rodríguez · Founding Engineer, data infrastructure</title>
     <meta
       name="description"
-      content="Bruno Rodríguez, Founding Engineer at Breezy in San Francisco. Previously Fintual. From Vallenar, Chile."
+      content="Bruno Rodríguez, Founding Engineer at Breezy in San Francisco. Builds data infrastructure on AWS, ClickHouse and OpenSearch. Previously Fintual (YC). From Vallenar, Chile."
     />
     <link rel="canonical" href="https://brunorodriguez.dev/" />
     <script src="lang.js?v=1"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://brunorodriguez.dev/" />
-    <meta property="og:title" content="Bruno Rodríguez · Founding Engineer" />
+    <meta property="og:title" content="Bruno Rodríguez · Founding Engineer, data infrastructure" />
     <meta
       property="og:description"
-      content="Founding Engineer at Breezy in San Francisco. Previously Fintual. From Vallenar, Chile."
+      content="Founding Engineer at Breezy in San Francisco. Builds data infrastructure on AWS, ClickHouse and OpenSearch. Previously Fintual (YC). From Vallenar, Chile."
     />
     <meta property="og:image" content="https://brunorodriguez.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -29,20 +29,30 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Bruno Rodríguez",
-        "jobTitle": "Founding Engineer",
-        "worksFor": { "@type": "Organization", "name": "Breezy" },
-        "url": "https://brunorodriguez.dev/",
-        "email": "mailto:contact@brunorodriguez.dev",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Universidad de Chile"
-        },
-        "sameAs": [
-          "https://github.com/bruno-rose",
-          "https://www.linkedin.com/in/bruno-rodriguez-sepulveda"
-        ]
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bruno Rodríguez",
+          "jobTitle": "Founding Engineer",
+          "description": "Data infrastructure engineer. Second founding engineer at Breezy, where he built zoning extraction for 11,569 US cities on AWS, cut parcel-to-zoning assignment on ClickHouse from 33-41 minutes to about 11, and shipped nationwide place search on OpenSearch at 9 ms p95. Previously at Fintual (YC S18).",
+          "worksFor": { "@type": "Organization", "name": "Breezy" },
+          "url": "https://brunorodriguez.dev/",
+          "email": "mailto:contact@brunorodriguez.dev",
+          "address": { "@type": "PostalAddress", "addressLocality": "San Francisco", "addressRegion": "CA", "addressCountry": "US" },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Universidad de Chile" },
+            { "@type": "CollegeOrUniversity", "name": "CentraleSupélec" }
+          ],
+          "knowsAbout": [
+            "Data infrastructure", "AWS", "OpenTofu", "ClickHouse", "OpenSearch", "PostgreSQL",
+            "Apache Spark", "TypeScript", "Python", "LLM batch extraction", "Geospatial data"
+          ],
+          "knowsLanguage": ["en", "es", "fr"],
+          "sameAs": [
+            "https://github.com/bruno-rose",
+            "https://www.linkedin.com/in/bruno-rodriguez-sepulveda"
+          ]
+        }
       }
     </script>
     <link rel="stylesheet" href="vendor/98.css" />
@@ -444,14 +454,32 @@ De Vallenar, Atacama, Chile. He vivido en:
         </nav>
         <div class="window-body">
           <div class="notepad" tabindex="0" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="cv.txt" lang="en">BRUNO RODRÍGUEZ
-Founding Engineer · San Francisco
+Founding Engineer · Data infrastructure · San Francisco
 
 EXPERIENCE
 2025-present  Founding Engineer · Breezy (Ribbit Capital)
+  - Zoning extraction for 11,569 US cities on AWS
+    (Step Functions, Fargate, Bedrock), all in OpenTofu
+  - Parcel-to-zoning assignment on ClickHouse + H3:
+    33-41 min down to ~11 min
+  - Nationwide place search on OpenSearch, 9 ms p95
+
 2024          Software Engineer · Fintual (YC, Sequoia)
+  - Rebuilt onboarding: +6 points of conversion on a
+    150K-user product, measured by A/B test
+  - Tax-verification pipeline: 80% less manual work
+
 2023          Infra &amp; Data Research · Institute for
               Foundational Research on Data
+  - Spark/MLlib pipeline over ~1B records
+  - Privacy-preserving clustering, +21% precision
+
 2022          Software Engineer · Isatec R&amp;D
+  - Led eight engineers; patient sync 10 min to 1 min
+
+STACK
+TypeScript, Python · AWS, OpenTofu · ClickHouse,
+OpenSearch, PostgreSQL, Spark
 
 EDUCATION
 CentraleSupélec
@@ -459,20 +487,46 @@ CentraleSupélec
 
 Universidad de Chile
   Engineer's degree (MEng &amp; B.Sc), Computer Science
+  GPA 3.94/4.0 · rank 10 of 116 · summa cum laude
+
+HONORS
+Chilean national olympiads: 2x gold (math teams),
+silver and bronze in math, silver in physics
 
 ELSEWHERE
 <a href="https://github.com/bruno-rose">github.com/bruno-rose</a>
 <a href="https://www.linkedin.com/in/bruno-rodriguez-sepulveda">linkedin.com/in/bruno-rodriguez-sepulveda</a>
 <a href="mailto:contact@brunorodriguez.dev">contact@brunorodriguez.dev</a></div>
           <div class="notepad" lang="es" tabindex="0" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="cv.txt">BRUNO RODRÍGUEZ
-Founding Engineer · San Francisco
+Founding Engineer · Infraestructura de datos · San Francisco
 
 EXPERIENCIA
 2025-hoy      Founding Engineer · Breezy (Ribbit Capital)
+  - Extracción de zonificación para 11.569 ciudades de
+    EE.UU. en AWS (Step Functions, Fargate, Bedrock),
+    todo en OpenTofu
+  - Asignación de parcelas a zonas en ClickHouse + H3:
+    de 33-41 min a ~11 min
+  - Búsqueda nacional de lugares en OpenSearch, 9 ms p95
+
 2024          Software Engineer · Fintual (YC, Sequoia)
+  - Nuevo onboarding: +6 puntos de conversión en un
+    producto de 150 mil usuarios, medido con test A/B
+  - Pipeline de verificación tributaria: 80% menos
+    trabajo manual
+
 2023          Investigación en Infra y Datos · Institute for
               Foundational Research on Data
+  - Pipeline Spark/MLlib sobre ~1.000 millones de registros
+  - Clustering con privacidad, +21% de precisión
+
 2022          Software Engineer · Isatec I+D
+  - Lideré a ocho ingenieros; sincronización por
+    paciente de 10 min a 1 min
+
+STACK
+TypeScript, Python · AWS, OpenTofu · ClickHouse,
+OpenSearch, PostgreSQL, Spark
 
 EDUCACIÓN
 CentraleSupélec
@@ -481,6 +535,11 @@ CentraleSupélec
 Universidad de Chile
   Ingeniería Civil en Computación y Licenciatura en
   Ciencias de la Ingeniería
+  Promedio 3,94/4,0 · lugar 10 de 116 · summa cum laude
+
+DISTINCIONES
+Olimpiadas nacionales de Chile: 2 oros (matemática por
+equipos), plata y bronce en matemática, plata en física
 
 EN LA WEB
 <a href="https://github.com/bruno-rose">github.com/bruno-rose</a>
